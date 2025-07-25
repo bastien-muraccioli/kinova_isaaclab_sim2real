@@ -14,6 +14,7 @@ Author: Louis Le Lay
 """
 
 import math
+import time
 
 import numpy as np
 import rclpy
@@ -168,15 +169,17 @@ class ReachPolicy(Node):
         else:
             self.target_command = np.array([0.6, 0.1, 0.45, 0.7071, 0.0, 0.7071, 0.0])
 
+        # [x, y, z, qw, qx, qy, qz]
         # if self.i%3000 < 1000:
-        #     self.target_command = np.array([0.0, 0.262, 3.14, -2.269, 0.0, 0.96, 1.57])
+        #     self.target_command = np.array([0.5, 0.15, 0.5, 0.7071, 0.0, 0.7071, 0.0])
         # elif self.i%3000 < 2000 and self.i%3000 > 1000:
-        #     self.target_command = np.array([0.2, 0.262, 3.14, -2.269, 0.0, 0.96, 1.57])
+        #     self.target_command = np.array([0.5, 0.15, 0.4, 0.7071, 0.0, 0.7071, 0.0])
         # else:
-        #     self.target_command = np.array([-0.2, 0.262, 3.14, -2.269, 0.0, 0.96, 1.57])
+        #     self.target_command = np.array([0.5, 0.1, 0.4, 0.7071, 0.0, 0.7071, 0.0])
 
         # Get simulation joint positions from the robot's forward model
         joint_pos = self.robot.forward(self.step_size, self.target_command)
+        print(f"Step {self.i}: Target command: {self.target_command}, Joint positions: {joint_pos}")
         
         if joint_pos is not None:
             if len(joint_pos) != 7:
